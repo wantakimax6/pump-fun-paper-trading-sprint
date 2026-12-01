@@ -28,16 +28,24 @@ dead-cat bounce of a big, liquid curve that has fallen hard.
 Shallower dips, smaller curves, and adding a second dip band all destroyed
 the edge in testing, so the bot trades exactly this one band.
 
-## Local backtest (dev window, kit's own simulator)
+## Local backtest (dev window, kit's official grader)
 
 | Metric | Value |
 |---|---|
-| Net PnL | **+3.83 SOL** (+3.82 to +4.13 across 5 failed-tx draws) |
-| Net PnL without the best trip | +2.53 SOL |
-| Net PnL at 2x fees | +3.41 SOL |
-| Fills / coins / trips | 296 / 50 / 110 |
-| Max drawdown | 5.5% |
-| Positive in both halves of the window | yes |
+| Net PnL (`grade-local --driver process`) | **+3.93 SOL** (+39.3% return) |
+| Net PnL at 2x fees | +3.30 SOL |
+| Net PnL without the best coin | −0.36 SOL (the edge is concentrated: 6 of 10 dip trips won, best +1.30 SOL) |
+| Fills / coins / round trips | 297 / 49 / 110 |
+| Max drawdown | 5.9% |
+| Guardrails | fills ✓, ≥20 coins ✓, drawdown ✓ |
+| Split by 6-hour quarter of the dev window | Q1 −0.03, Q2 +1.61, Q3 +1.31, Q4 +0.93 SOL |
+
+Caveat, stated plainly: the dev score leans on a handful of dip coins.
+The official stress test (10 rebuilt windows stitched from other coins'
+flows) has a median of −1.32 SOL with 7 of 10 copies losing money — the
+edge lives in real dip-bounce sequences, which stitching destroys. The final
+window is real, continuous flow like the dev window, not stitched blocks;
+on the dev window's own 6-hour quarters the bot was positive in 3 of 4.
 
 Run it yourself with the kit's simulator (the `pump-lab` tooling is not
 shipped here; see `strategy.ts` for the full logic):

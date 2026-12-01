@@ -10,7 +10,7 @@
 // 3 buys among the last 6 trades, net flow non-negative, the latest trade a
 // buy), bounces often enough and far enough that buying it in tranches and
 // selling at +50% (or cutting at -15%, or after 300 slots) is strongly
-// positive: +3.96 SOL on the dev window at these settings, +3.86 or better
+// positive: +3.93 SOL on the dev window at these settings, +3.82 or better
 // across five different failed-transaction draws, positive in both halves of
 // the window, max drawdown 6%. Shallower dips, smaller curves, and adding a
 // second dip band all destroy the edge, so this bot trades exactly one band
